@@ -3806,20 +3806,7 @@ function hashOpen() {
 addEventListener('hashchange', hashOpen); hashOpen();
 })();
 </script>
-  style id="cm-card-fix">
-/* Fix for folder-window cards (Bio Acoustic, Testemony, Karanas, Mudras, Mantras, Raga Creation…) */
-/* Let the text column shrink instead of being pushed wider by long URLs */
-.fitem{min-width:0}
-.fitem>span:not(.mini){flex:1 1 0;min-width:0}
-.fitem h3,.fitem p{overflow-wrap:break-word}
-.fitem .ext{overflow-wrap:anywhere;letter-spacing:.6px;line-height:1.5}
-/* Cards slightly wider so titles and addresses sit comfortably; never wider than the window */
-.fo-grid:not(.fo-dense){grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.fo-grid.fo-dense{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-/* Remove the sideways scrollbar, only in folder-style windows */
-.win-body:has(.fo-body){overflow-x:hidden}
-</style>
-  <style id="cm-card-fix">
+<style id="cm-card-fix">
 /* Alignment fix for folder-window cards */
 .fitem{min-width:0}
 .fitem>span:not(.mini){flex:1 1 0;min-width:0}
