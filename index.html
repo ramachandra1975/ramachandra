@@ -3806,19 +3806,6 @@ function hashOpen() {
 addEventListener('hashchange', hashOpen); hashOpen();
 })();
 </script>
-  style id="cm-card-fix">
-/* Fix for folder-window cards (Bio Acoustic, Testemony, Karanas, Mudras, Mantras, Raga Creation…) */
-/* Let the text column shrink instead of being pushed wider by long URLs */
-.fitem{min-width:0}
-.fitem>span:not(.mini){flex:1 1 0;min-width:0}
-.fitem h3,.fitem p{overflow-wrap:break-word}
-.fitem .ext{overflow-wrap:anywhere;letter-spacing:.6px;line-height:1.5}
-/* Cards slightly wider so titles and addresses sit comfortably; never wider than the window */
-.fo-grid:not(.fo-dense){grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.fo-grid.fo-dense{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-/* Remove the sideways scrollbar, only in folder-style windows */
-.win-body:has(.fo-body){overflow-x:hidden}
-</style>
   <style id="cm-card-fix">
 /* Alignment fix for folder-window cards */
 .fitem{min-width:0}
@@ -3843,116 +3830,6 @@ addEventListener('hashchange', hashOpen); hashOpen();
   new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script>
- (function () {
-  if (window.__cmVoiceIntro) return; window.__cmVoiceIntro = true;
-  /* ---------- Introduction text: edit freely. Each [heading, text] is read aloud and scrolled in turn ---------- */
-  var SECTIONS = [
-    ["Welcome", "Welcome to Cultural Musings, also called Aesthetics of Society. This is the research portal of Naredla Rama Chandra, an independent researcher. It asks one question: how far does the Sanskrit language shape the fine arts, music, dance, philosophy and culture of India, and what can modern science and computing say about that?"],
-    ["Why Sanskrit", "Sanskrit is the thread through every part of this site, for three reasons. Its sounds are arranged by the place they are made in the mouth. Its grammar was written as a compact system of rules by Panini. And its poetry follows exact patterns of long and short syllables, described by Pingala. Sound, rule and metre are the root of raga, tala, rasa, the karanas and mantra."],
-    ["How the portal works", "The portal behaves like a small desktop in your browser. Click any icon to open a window. You can drag, resize, minimise and maximise windows, open the Menu to search every page, and press Control K to search from anywhere. On a phone, windows fill the screen."],
-    ["Main pages", "In the Main Pages group you will find the Author Introduction, Works and Ideologies, The Researcher, All Domains, Collaborate and Chat. Start here to learn who the author is and how to reach him."],
-    ["Six core research tabs", "The six core tabs are Natya Shastra, the world's oldest treatise on drama, music and dance; Bio Resonance, on prana and living systems; Nada Chikitsa, sound as medicine; Spiritual Philosophical, on Advaita Vedanta and the study of consciousness; the Master Consciousness Protocol, a five phase practice of breath, sound, hand positions, movement and rasa; and Spandana Shodha, on the primal vibration."],
-    ["Domain portals", "The Domain Portals are Bio Acoustic Codex, on sound and the cell; Vedic AI, where Panini and Pingala meet computing; Testemony, an archive of practitioner accounts; Aesthetics of Society, which applies rasa theory to culture and design; Raga Kavya, poetry made to match a raga; and the Enhancements portal that connects them all."],
-    ["The 108 Karanas", "The 108 Karanas are units of dance movement described in chapter four of the Natya Shastra. Each joins a standing position, footwork, a hand gesture and a gaze. The portal arranges them in four groups of twenty seven, matching the four Vedas and the twenty seven nakshatras. That grouping is the author's own scheme."],
-    ["Mantra, mudra and raga creation", "The Mantra and Mudra windows explain sacred sound and hand geometry. The Raga Creation guide teaches a five stage process: intention, raga selection, poem, therapy design and integration. It also lists the seventy two parent scales of Carnatic music."],
-    ["Working tools", "Five tools do something for you. Raga Srishti composes a poem for any of seventy ragas, in many forms and languages, using templates and rules. Astro and Search searches the whole archive and offers an illustrative birth reading. Smart Search finds open research papers. The Key Vault stores API keys in your own browser. GitHub holds the source code."],
-    ["Library and guides", "The Reference Library holds sixty four curated sources. The User Manual has thirteen chapters. Research Documents explains the PDFs and repositories. Insights and Sanskrit offer short readable essays for learners."],
-    ["Evidence and honesty", "Please read the portal in the spirit it asks for. Nothing is to be accepted on faith. Where the site describes effects of sound or movement on the brain or the body, treat them as proposals to be tested, not as medical advice. The author's qualification is in commerce. This is research from a researcher's viewpoint, every part is a prototype, and further research and development is in progress."],
-    ["Begin", "To begin, open The Researcher for a gentle introduction, or Natya Shastra for the foundations. Try Raga Srishti to make your own raga poem. And if you find an error or a better source, please write through the Collaborate window. Thank you for visiting."]
-  ];
-
-  var css = '#cmvi-btn{position:fixed;left:18px;bottom:70px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid #c5a059;border-radius:30px;background:#0f2240;color:#e2c98a;font:700 12px Montserrat,system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(15,34,64,.35)}#cmvi-btn:hover{background:#c5a059;color:#0f2240}' +
-  '#cmvi{position:fixed;inset:0;z-index:2147483001;display:none;flex-direction:column;background:linear-gradient(160deg,#0a1830,#1a365d);color:#fdfaf5;font-family:"Cormorant Garamond",Georgia,serif}#cmvi.open{display:flex}' +
-  '#cmvi .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(197,160,89,.4);background:rgba(0,0,0,.25)}#cmvi .ttl{flex:1;min-width:180px;font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e2c98a}' +
-  '#cmvi button,#cmvi select{font:600 12px Montserrat,system-ui,sans-serif;padding:8px 14px;border:1px solid #c5a059;border-radius:6px;background:transparent;color:#e2c98a;cursor:pointer}#cmvi button:hover{background:#c5a059;color:#0f2240}#cmvi select{background:#0f2240;max-width:190px}' +
-  '#cmvi .prog{height:3px;background:rgba(255,255,255,.12)}#cmvi .prog i{display:block;height:100%;width:0;background:#c5a059;transition:width .4s}' +
-  '#cmvi .scroll{flex:1;overflow-y:auto;padding:38vh 8vw 45vh;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}#cmvi .sec{max-width:820px;margin:0 auto 34px;opacity:.38;transition:opacity .5s,transform .5s;transform:scale(.985)}#cmvi .sec.on{opacity:1;transform:none}' +
-  '#cmvi h2{margin:0 0 8px;font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c5a059}#cmvi p{margin:0;font-size:clamp(1.25rem,2.6vw,1.9rem);line-height:1.65}#cmvi .s.on{background:rgba(197,160,89,.28);border-radius:4px;color:#fff}' +
-  '#cmvi .msg{padding:8px 18px;font:12px Montserrat,system-ui,sans-serif;color:#e2c98a;background:rgba(0,0,0,.25);display:none}';
-  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-
-  var btn = document.createElement('button'); btn.id = 'cmvi-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Play voice introduction');
-  btn.innerHTML = '&#9654; Voice introduction';
-  var ov = document.createElement('div'); ov.id = 'cmvi'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Voice introduction');
-  ov.innerHTML = '<div class="bar"><span class="ttl">Cultural Musings &middot; Introduction</span><select id="cmvi-voice" aria-label="Voice"></select><select id="cmvi-rate" aria-label="Speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select><button id="cmvi-pp" type="button">Pause</button><button id="cmvi-rs" type="button">Restart</button><button id="cmvi-x" type="button">Close</button></div><div class="prog"><i></i></div><div class="msg" id="cmvi-msg"></div><div class="scroll" id="cmvi-sc"></div>';
-  function mount() { document.body.appendChild(btn); document.body.appendChild(ov); build(); }
-
-  var sc, secs = [], sents = [], idx = 0, playing = false, paused = false, voices = [], timer = null, token = 0;
-  var synth = window.speechSynthesis, hasTTS = !!(synth && window.SpeechSynthesisUtterance);
-  function $(s) { return ov.querySelector(s); }
-  function split(t) { return t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [t]; }
-
-  function build() {
-    sc = $('#cmvi-sc'); sc.innerHTML = ''; secs = []; sents = [];
-    SECTIONS.forEach(function (s, si) {
-      var d = document.createElement('div'); d.className = 'sec';
-      var h = document.createElement('h2'); h.textContent = s[0]; d.appendChild(h);
-      var p = document.createElement('p');
-      split(s[1]).forEach(function (t) { var sp = document.createElement('span'); sp.className = 's'; sp.textContent = t; p.appendChild(sp); sents.push({ el: sp, sec: d, text: t.trim() }); });
-      d.appendChild(p); sc.appendChild(d); secs.push(d);
-    });
-  }
-  function loadVoices() {
-    if (!hasTTS) return; voices = synth.getVoices(); var sel = $('#cmvi-voice'); if (!sel) return; sel.innerHTML = '';
-    var pref = voices.map(function (v, i) { return { v: v, i: i }; });
-    pref.sort(function (a, b) { var f = function (x) { return /^en-IN/i.test(x.v.lang) ? 0 : /^en/i.test(x.v.lang) ? 1 : 2; }; return f(a) - f(b); });
-    pref.forEach(function (o) { var op = document.createElement('option'); op.value = o.i; op.textContent = o.v.name + ' (' + o.v.lang + ')'; sel.appendChild(op); });
-  }
-  if (hasTTS) { loadVoices(); synth.onvoiceschanged = loadVoices; }
-
-  function msg(t) { var m = $('#cmvi-msg'); m.textContent = t || ''; m.style.display = t ? 'block' : 'none'; }
-  function focusSent(i) {
-    sents.forEach(function (s) { s.el.classList.remove('on'); }); secs.forEach(function (s) { s.classList.remove('on'); });
-    var s = sents[i]; if (!s) return; s.el.classList.add('on'); s.sec.classList.add('on');
-    var top = s.el.offsetTop; var box = s.el; var y = 0, n = box; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; }
-    sc.scrollTo({ top: Math.max(0, y - sc.clientHeight * 0.38), behavior: 'smooth' });
-    $('.prog i').style.width = Math.round((i + 1) / sents.length * 100) + '%';
-  }
-  function speak(i, tk) {
-    if (tk !== token) return;
-    if (i >= sents.length) { playing = false; $('#cmvi-pp').textContent = 'Replay'; $('.prog i').style.width = '100%'; return; }
-    idx = i; focusSent(i);
-    if (!hasTTS) { timer = setTimeout(function () { if (!paused) speak(i + 1, tk); }, Math.max(2500, sents[i].text.length * 70)); return; }
-    var u = new SpeechSynthesisUtterance(sents[i].text);
-    var vs = $('#cmvi-voice'); if (vs && voices[vs.value]) { u.voice = voices[vs.value]; u.lang = voices[vs.value].lang; } else u.lang = 'en-IN';
-    u.rate = parseFloat($('#cmvi-rate').value) || 1;
-    u.onend = function () { if (tk === token && !paused) speak(i + 1, tk); };
-    u.onerror = function (e) { if (tk === token && e.error !== 'canceled' && e.error !== 'interrupted') speak(i + 1, tk); };
-    synth.speak(u);
-  }
-  function start(from) {
-    token++; if (hasTTS) synth.cancel(); clearTimeout(timer); paused = false; playing = true; $('#cmvi-pp').textContent = 'Pause';
-    msg(hasTTS ? '' : 'Your browser has no speech voice, so the text is scrolling on its own. Try Chrome, Edge or Safari for the voice.');
-    setTimeout(function () { speak(from || 0, token); }, 150);
-  }
-  function stop() { token++; playing = false; paused = false; clearTimeout(timer); if (hasTTS) synth.cancel(); }
-  function open() { ov.classList.add('open'); document.body.style.overflow = 'hidden'; start(0); }
-  function close() { stop(); ov.classList.remove('open'); document.body.style.overflow = ''; }
-
-  document.addEventListener('click', function (e) {
-    if (e.target === btn || btn.contains(e.target)) return open();
-    if (!ov.contains(e.target)) return;
-    var id = e.target.id;
-    if (id === 'cmvi-x') close();
-    else if (id === 'cmvi-rs') start(0);
-    else if (id === 'cmvi-pp') {
-      if (!playing) return start(0);
-      if (!paused) { paused = true; token++; clearTimeout(timer); if (hasTTS) synth.cancel(); e.target.textContent = 'Resume'; }
-      else { paused = false; e.target.textContent = 'Pause'; token++; speak(idx, token); }
-    } else { var s = e.target.closest && e.target.closest('.s'); if (s) { var k = sents.findIndex(function (x) { return x.el === s; }); if (k > -1) { token++; if (hasTTS) synth.cancel(); paused = false; playing = true; $('#cmvi-pp').textContent = 'Pause'; speak(k, token); } } }
-  });
-  document.addEventListener('change', function (e) { if (ov.classList.contains('open') && (e.target.id === 'cmvi-voice' || e.target.id === 'cmvi-rate')) { token++; if (hasTTS) synth.cancel(); speak(idx, token); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
-  window.addEventListener('beforeunload', stop);
-
-  window.cmVoiceIntro = { open: open, close: close, sections: SECTIONS };
-  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-})();
-</script>
-<script>
-</body>
-</html>
 <script>
 (function () {
   if (window.__cmVoiceIntro) return; window.__cmVoiceIntro = true;
